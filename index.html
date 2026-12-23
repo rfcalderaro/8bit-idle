@@ -110,9 +110,24 @@ body {
 			<div id="status-notice"></div>
 		</div>
 
+		<script>
+			// quem ja abriu o jogo tem a versao antiga guardada: apaga so a deste jogo e recarrega uma vez
+			window.LIMPO = (async () => {
+				try {
+					const reg = await navigator.serviceWorker.getRegistration();
+					if (!reg || reg.scope !== new URL('./', location.href).href) return true;
+					for (const k of await caches.keys()) if (k.startsWith('AnimeIdle-sw-cache-')) await caches.delete(k);
+					await reg.unregister();
+					if (sessionStorage.getItem('limpo8bit')) return true;
+					sessionStorage.setItem('limpo8bit', '1');
+					location.reload();
+					return false;
+				} catch (e) { return true; }
+			})();
+		</script>
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":1342328,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"serviceWorker":"index.service.worker.js"};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":1343400,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"serviceWorker":""};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
@@ -200,7 +215,7 @@ const engine = new Engine(GODOT_CONFIG);
 		}
 	} else {
 		setStatusMode('progress');
-		engine.startGame({
+		window.LIMPO.then((ok) => ok ? engine.startGame({
 			'onProgress': function (current, total) {
 				if (current > 0 && total > 0) {
 					statusProgress.value = current;
@@ -210,7 +225,7 @@ const engine = new Engine(GODOT_CONFIG);
 					statusProgress.removeAttribute('max');
 				}
 			},
-		}).then(() => {
+		}) : new Promise(() => {})).then(() => {
 			setStatusMode('hidden');
 		}, displayFailureNotice);
 	}
