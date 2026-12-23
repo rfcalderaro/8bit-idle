@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 	<head>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
@@ -38,7 +38,7 @@ body {
 }
 
 #status {
-	background-color: #0f0b1a;
+	background-color: #120b2b;
 	display: flex;
 	flex-direction: column;
 	justify-content: center;
@@ -94,6 +94,17 @@ body {
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
 <link rel="manifest" href="index.manifest.json">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+	<meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#120b2b">
+		<style>
+#status { font-family: -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; gap: 14px; }
+#status-splash, #status-progress { display: none !important; }
+#abre { display: flex; flex-direction: column; align-items: center; gap: 14px; width: 72%; max-width: 340px; }
+#status { background: linear-gradient(#120b2b 0%, #2b1758 45%, #6f2a7d 80%, #d8566a 100%) !important; }
+#abre img { width: 308px; max-width: 100%; image-rendering: pixelated; margin-bottom: 18px; }
+#abre div.t { width: 100%; height: 14px; border-radius: 7px; background: #2b2145; overflow: hidden; }
+#abre div.t i { display: block; width: 0; height: 100%; background: #ffb040; transition: width .2s; }
+#abre span { font-size: 15px; color: #cfc6e8; text-align: center; min-height: 40px; line-height: 1.35; }
+		</style>
 	</head>
 	<body>
 		<canvas id="canvas">
@@ -105,29 +116,150 @@ body {
 		</noscript>
 
 		<div id="status">
-			<img id="status-splash" class="show-image--false fullsize--true use-filter--true" src="index.png" alt="">
+			<img id="status-splash" class="show-image--false fullsize--true use-filter--true" src="data:," alt="">
+			<div id="abre"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAE0AAAAlCAYAAAAHrmSHAAAE3ElEQVR4nO1ZTWwUZRh+KtsLghdZNFE81GJiSJqeDC1s1bmiJh4aTyaePFitPxc5QTwoTWwDadCDMdHEQ6mkhiBqDNuh9HdxMWmIqNjCli0NZKcl2Lol7N9wmJ2Zb2bed/b7ttPUEp6k2e03z/fsO++87/c9+20DBOzY2myiDiyuzjZEobMemoursw1RxCMi5h8wpr5TEoi3vUmOT0/N1BcRgNa23eT46Vk1zdeaXR1j/tu64xER3/VWMGlInQVu56QE9OEJ9trcBSB/Wz2okeEx9loyC+TuSuokfTq5X4F7cvfFQU+OAwBiZOkWixZp9Ddystbxgud/UUNsq0opOHf0PJ2UjhcTUpp2Mtpf9vJtTJ7jk45Kgb+mgBjga8mhrwAA+uQ0Tt2gP0R74ilgIQOtvRVG39vOuL9Vy0XvvInJMUzf+InUPLAzgTsLwL72BLp63TYUW/WbQwed90+/mkBm2auRPj+GfJrWBxBt0pA6C8xdUZtZrAZw4jgAQE//GaD4k1YLNv/3Qes1lQ6pGgCFspp+tEkD3CTIQoJPtWeU/EJFja+PBh+str+Z5o7PsjpC0oJlMZC9R07qZ/h+UJWWvj7EsHtqVubKuDi3h6w0L8dF98cnyXHtQAtw56JnTJ/I4tQoX8Zu0kp05bB+ieGL4JLAaYYlTZxj87lK8+vXhGLbOknTr9wEAGhNj3sIrDGstqd+bYmPhWk3TtPmX7oavpY5IaiuaRzqSVr30UFnQOvsAFLD0HY9BmPqS3rWMWsX0+eX2R0WCFbOnmcSmO6lDepIv/V6OcvvsH6orGkDSfoJ9gNk0jg+QHwjAOAu8p9/JB8VAardhvvWJOmB7O7JtatT8UylcfPIpFXKVjQjBr3IvBRvrBVnVSdYCv/k6G8Rz+3cJ6UpolxR3D4Z2PcrixgA9A9+7QwUjrwPABhfLPLmtvN1FM6dwf4djdD63BYe8Jtb0xvMVSPFm9vOBP4eKeLZ+F509bpuv7WN220BU/FmOZQUc++Y21X9R7UPMqub6GfdlsRScA2omGrGy+b/3GO9ZhYvhtGBsqKxY1BSlHHaUzXbMvyKoltV5ZuqbphBqaJ2cuQmjZgXZm4pvh8VM9g+YeaW4ociqvasu9JMOgucEeX4IspMJbDmdsMqTY3vJO2Pf62n9vz2LR4CZ0TtjfGvFf5pc2saa26r/FvLQS9HzTGZNY07VuKgujQGze2Hb2D+l9PYvW0Le4o7f/g9AMDMf+Vwc+trt/j2JvZE9/tPFgAAxso1docVT267hhYC1xufbPJwxJPbMNRdaR6RautlDr2rpuYDtbCfOHy9br1kFvjhQvj8d05a10u5rLRu3WuaiEw+GtO4lJcPXBYqyZBF5pba/cYA3y4ptKoMuB3206MHyXEZcDuseHIbFbgjozDEqCMXVSgfxWyQZlR4ZKMD2IyI7AfZKHTWQzOsYmtp/p+rfdMhNJOm3hLpz/mbCQ3aJTY37AVTbzHjr6yuT0SbAMaZrWzi6JPbtXxY3uv444/SrlyWJ3LDOJyu7DwVRL57igHKBGtzqJtdaxz2X9R4YC2HkZ+J/EHYiLw9AQBzX6hxavFl9Hzc+J5j8nMU8cBW2noi+o3g8gee97WeuM2XqQxRW1ZXVlsFDy0HgzDL8dDcMggzt/cBm6NoDbdodLoAAAAASUVORK5CYII=" alt="8bit Idle"><div class="t"><i id="abre-barra"></i></div><span id="abre-txt">Abrindo...</span></div>
 			<progress id="status-progress"></progress>
 			<div id="status-notice"></div>
 		</div>
 
 		<script>
-			// quem ja abriu o jogo tem a versao antiga guardada: apaga so a deste jogo e recarrega uma vez
-			window.LIMPO = (async () => {
-				try {
-					const reg = await navigator.serviceWorker.getRegistration();
-					if (!reg || reg.scope !== new URL('./', location.href).href) return true;
-					for (const k of await caches.keys()) if (k.startsWith('AnimeIdle-sw-cache-')) await caches.delete(k);
-					await reg.unregister();
-					if (sessionStorage.getItem('limpo8bit')) return true;
-					sessionStorage.setItem('limpo8bit', '1');
-					location.reload();
-					return false;
-				} catch (e) { return true; }
-			})();
-		</script>
-		<script src="index.js"></script>
+const PARTES = {"index.pck": [["p/94ecb3fc585ebbf5.bin", 524288], ["p/8c5f452ddfee2dc7.bin", 524288], ["p/6f8c8ffabf87d248.bin", 349937]], "index.wasm": [["p/d0e08c82dbda74f6.bin", 524288], ["p/9728c989a86ea9b5.bin", 524288], ["p/aff722bec22c9d72.bin", 524288], ["p/53ac7fc4bdaa081c.bin", 524288], ["p/5fceac1690bb3e08.bin", 524288], ["p/905e4b09fe806f04.bin", 524288], ["p/71d2cd2bcfa2207e.bin", 524288], ["p/a03019eb5cf7bc52.bin", 190855]], "dec": [["p/79b29cb1790560f0.bin", 208439]]};
+const DEC_JS = "./p/dec-c3afe6471ae0.js";
+// Baixa os pedacos do jogo, guarda cada um no aparelho e entrega os arquivos inteiros ao Godot.
+window.PRONTO = (async () => {
+	const GUARDA = 'jogo-8bit-idle';
+	const barra = document.getElementById('abre-barra');
+	const texto = document.getElementById('abre-txt');
+	const espera = (ms) => new Promise((ok) => setTimeout(ok, ms));
+	const mb = (b) => (b / 1048576).toFixed(1).replace('.', ',');
+	const lista = [].concat(...Object.values(PARTES));
+	const total = lista.reduce((s, p) => s + p[1], 0);
+	const veio = {};
+	let aviso = '';
+	const mostra = () => {
+		const feito = Object.values(veio).reduce((s, n) => s + n, 0);
+		barra.style.width = (100 * feito / total) + '%';
+		texto.textContent = `${Math.floor(100 * feito / total)}% (${mb(feito)} de ${mb(total)} MB)` + (aviso ? `. ${aviso}` : '');
+	};
+
+	// quem abriu a versao antiga tem um service worker guardado: apaga so o deste jogo
+	const limpa = async () => {
+		const reg = await navigator.serviceWorker.getRegistration();
+		if (!reg || reg.scope !== new URL('./', location.href).href) return;
+		for (const k of await caches.keys()) if (k.startsWith('AnimeIdle-sw-cache-')) await caches.delete(k);
+		await reg.unregister();
+	};
+	try { await Promise.race([limpa(), espera(1500)]); } catch (e) { /* sem service worker */ }
+
+	let guarda = null;
+	try { guarda = await Promise.race([caches.open(GUARDA), espera(1500)]); } catch (e) { /* aba anonima: so nao guarda */ }
+
+	const baixa = async (nome, tam) => {
+		const corta = new AbortController();
+		let relogio = setTimeout(() => corta.abort(), 20000);
+		try {
+			const r = await fetch(nome, { signal: corta.signal });
+			if (r.status === 404) throw new Error('versao antiga');
+			if (!r.ok) throw new Error('falhou ' + r.status);
+			const bytes = new Uint8Array(tam);
+			const leitor = r.body.getReader();
+			let n = 0;
+			for (;;) {
+				const { done, value } = await leitor.read();
+				if (done) break;
+				if (n + value.length > tam) throw new Error('tamanho errado');
+				bytes.set(value, n);
+				n += value.length;
+				veio[nome] = n;
+				aviso = '';
+				mostra();
+				clearTimeout(relogio);
+				relogio = setTimeout(() => corta.abort(), 20000);      // 20 s sem chegar nada: tenta de novo
+			}
+			if (n !== tam) throw new Error('veio pela metade');
+			return bytes;
+		} finally {
+			clearTimeout(relogio);
+		}
+	};
+
+	const pega = async ([nome, tam]) => {
+		try {
+			const g = guarda && await guarda.match(nome);
+			if (g) {
+				const b = new Uint8Array(await g.arrayBuffer());
+				if (b.length === tam) {
+					veio[nome] = tam;
+					mostra();
+					return b;
+				}
+			}
+		} catch (e) { /* le da rede */ }
+		for (let vez = 0; ; vez++) {
+			try {
+				const b = await baixa(nome, tam);
+				if (guarda) guarda.put(nome, new Response(b.slice())).catch(() => {});
+				return b;
+			} catch (e) {
+				veio[nome] = 0;
+				// a pagina guardada e de uma versao que ja saiu do ar: busca a pagina nova uma vez
+				if (e.message === 'versao antiga' && !location.search.includes('novo=')) {
+					location.replace(location.pathname + '?novo=' + Date.now());
+					return new Promise(() => {});
+				}
+				if (e.message === 'versao antiga' && vez > 5) throw new Error('Faltam arquivos do jogo no site.');
+				aviso = 'Sinal fraco, tentando de novo';
+				mostra();
+				await espera(Math.min(1000 * (vez + 1), 5000));
+			}
+		}
+	};
+
+	mostra();
+	const pronto = {};
+	const fila = lista.slice();
+	await Promise.all([0, 1, 2, 3].map(async () => {
+		while (fila.length) {
+			const p = fila.shift();
+			pronto[p[0]] = await pega(p);
+		}
+	}));
+	texto.textContent = 'Abrindo o jogo...';
+	await espera(50);                                                  // deixa o texto aparecer antes do trabalho pesado
+
+	const dec = await import(DEC_JS);
+	await dec.default({ module_or_path: pronto[PARTES.dec[0][0]] });
+	const arquivos = {};
+	for (const nome of ['index.pck', 'index.wasm']) {
+		const l = PARTES[nome];
+		const junto = new Uint8Array(l.reduce((s, p) => s + p[1], 0));
+		let i = 0;
+		for (const p of l) {
+			junto.set(pronto[p[0]], i);
+			i += p[1];
+			delete pronto[p[0]];
+		}
+		arquivos[nome] = dec.brotli_dec(junto);
+	}
+	const rede = window.fetch.bind(window);
+	window.fetch = (u, o) => {
+		const nome = String(u && u.url ? u.url : u).split('/').pop();
+		if (!arquivos[nome]) return rede(u, o);
+		const b = arquivos[nome];
+		return Promise.resolve(new Response(b, { headers: { 'Content-Type': nome.endsWith('.wasm') ? 'application/wasm' : 'application/octet-stream' } }));
+	};
+
+	// joga fora os pedacos de versoes antigas
+	if (guarda) {
+		const vale = new Set(lista.map((p) => new URL(p[0], location.href).href));
+		guarda.keys().then((ks) => ks.forEach((k) => { if (!vale.has(k.url)) guarda.delete(k); })).catch(() => {});
+		if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+	}
+})();
+</script>
+		<script src="index.js?v=1acfe60847"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":2219908,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"serviceWorker":""};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":4341940,"index.wasm":18141085},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"serviceWorker":""};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
@@ -174,6 +306,7 @@ const engine = new Engine(GODOT_CONFIG);
 		} else {
 			setStatusNotice('An unknown error occurred.');
 		}
+		document.getElementById('abre').style.display = 'none';
 		setStatusMode('notice');
 		initializing = false;
 	}
@@ -215,7 +348,7 @@ const engine = new Engine(GODOT_CONFIG);
 		}
 	} else {
 		setStatusMode('progress');
-		window.LIMPO.then((ok) => ok ? engine.startGame({
+		window.PRONTO.then(() => engine.startGame({
 			'onProgress': function (current, total) {
 				if (current > 0 && total > 0) {
 					statusProgress.value = current;
@@ -225,7 +358,7 @@ const engine = new Engine(GODOT_CONFIG);
 					statusProgress.removeAttribute('max');
 				}
 			},
-		}) : new Promise(() => {})).then(() => {
+		})).then(() => {
 			setStatusMode('hidden');
 		}, displayFailureNotice);
 	}
