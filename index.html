@@ -7,7 +7,7 @@
 	try {
 		if (/[#?&](code|access_token|error)=/.test(location.href)) return;   // volta do login: nao mexe
 		const nova = (await (await fetch('versao.txt?t=' + Date.now(), { cache: 'no-store' })).text()).trim();
-		if (!/^[0-9.]{1,12}$/.test(nova) || nova === '1.4' || sessionStorage.getItem('animeidle_ver') === nova) return;
+		if (!/^[0-9.]{1,12}$/.test(nova) || nova === '1.5' || sessionStorage.getItem('animeidle_ver') === nova) return;
 		sessionStorage.setItem('animeidle_ver', nova);
 		await fetch(location.href, { cache: 'reload' });
 		location.reload();
@@ -135,15 +135,19 @@ body {
 		</div>
 
 		<script>
-const PARTES = {"index.pck": [["p/8330af0f141b671c.bin", 524288], ["p/53fdf0ef9b9814ee.bin", 524288], ["p/b7f0a5d0c52089c2.bin", 391407]], "index.wasm": [["p/d0e08c82dbda74f6.bin", 524288], ["p/9728c989a86ea9b5.bin", 524288], ["p/aff722bec22c9d72.bin", 524288], ["p/53ac7fc4bdaa081c.bin", 524288], ["p/5fceac1690bb3e08.bin", 524288], ["p/905e4b09fe806f04.bin", 524288], ["p/71d2cd2bcfa2207e.bin", 524288], ["p/a03019eb5cf7bc52.bin", 190855]], "dec": [["p/79b29cb1790560f0.bin", 208439]]};
+const PARTES = {"index.pck": [["p/95a6094d61bb41bf.bin", 524288], ["p/ecbfc2867a1d5e8e.bin", 524288], ["p/04008d0563cd9f6a.bin", 421844]], "index.wasm": [["p/d0e08c82dbda74f6.bin", 524288], ["p/9728c989a86ea9b5.bin", 524288], ["p/aff722bec22c9d72.bin", 524288], ["p/53ac7fc4bdaa081c.bin", 524288], ["p/5fceac1690bb3e08.bin", 524288], ["p/905e4b09fe806f04.bin", 524288], ["p/71d2cd2bcfa2207e.bin", 524288], ["p/a03019eb5cf7bc52.bin", 190855]], "dec": [["p/79b29cb1790560f0.bin", 208439]]};
 const DEC_JS = "./p/dec-c3afe6471ae0.js";
 // Baixa os pedacos do jogo, guarda cada um no aparelho e entrega os arquivos inteiros ao Godot.
 window.PRONTO = (async () => {
 	const GUARDA = 'jogo-8bit-idle';
 	const barra = document.getElementById('abre-barra');
 	const texto = document.getElementById('abre-txt');
+	const PT = (navigator.language || 'pt').toLowerCase().startsWith('pt');
+	const diz = (pt, en) => PT ? pt : en;
+	texto.textContent = diz('Abrindo...', 'Opening...');
+	document.documentElement.lang = diz('pt-BR', 'en');
 	const espera = (ms) => new Promise((ok) => setTimeout(ok, ms));
-	const mb = (b) => (b / 1048576).toFixed(1).replace('.', ',');
+	const mb = (b) => (b / 1048576).toFixed(1).replace('.', diz(',', '.'));
 	const lista = [].concat(...Object.values(PARTES));
 	const total = lista.reduce((s, p) => s + p[1], 0);
 	const veio = {};
@@ -151,7 +155,7 @@ window.PRONTO = (async () => {
 	const mostra = () => {
 		const feito = Object.values(veio).reduce((s, n) => s + n, 0);
 		barra.style.width = (100 * feito / total) + '%';
-		texto.textContent = `${Math.floor(100 * feito / total)}% (${mb(feito)} de ${mb(total)} MB)` + (aviso ? `. ${aviso}` : '');
+		texto.textContent = `${Math.floor(100 * feito / total)}% (${mb(feito)} ${diz('de', 'of')} ${mb(total)} MB)` + (aviso ? `. ${aviso}` : '');
 	};
 
 	// quem abriu a versao antiga tem um service worker guardado: apaga so o deste jogo
@@ -219,8 +223,8 @@ window.PRONTO = (async () => {
 					location.replace(location.pathname + '?novo=' + Date.now());
 					return new Promise(() => {});
 				}
-				if (e.message === 'versao antiga' && vez > 5) throw new Error('Faltam arquivos do jogo no site.');
-				aviso = 'Sinal fraco, tentando de novo';
+				if (e.message === 'versao antiga' && vez > 5) throw new Error(diz('Faltam arquivos do jogo no site.', 'Some game files are missing on the site.'));
+				aviso = diz('Sinal fraco, tentando de novo', 'Weak signal, trying again');
 				mostra();
 				await espera(Math.min(1000 * (vez + 1), 5000));
 			}
@@ -236,7 +240,7 @@ window.PRONTO = (async () => {
 			pronto[p[0]] = await pega(p);
 		}
 	}));
-	texto.textContent = 'Abrindo o jogo...';
+	texto.textContent = diz('Abrindo o jogo...', 'Opening the game...');
 	await espera(50);                                                  // deixa o texto aparecer antes do trabalho pesado
 
 	const dec = await import(DEC_JS);
@@ -271,7 +275,7 @@ window.PRONTO = (async () => {
 </script>
 		<script src="index.js?v=1acfe60847"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":5056348,"index.wasm":18141085},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"serviceWorker":""};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":5191968,"index.wasm":18141085},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"serviceWorker":""};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
